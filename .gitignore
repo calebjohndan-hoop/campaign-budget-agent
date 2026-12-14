@@ -1,0 +1,28 @@
+# secrets
+.env
+.env.*
+!.env.example
+# run artifacts (they live in $ORCH_WORK_DIR, but never commit them if they land here)
+work/
+runs/
+traces/
+.cache/
+output*.csv
+*.jsonl
+# agent traces, logs, archives
+agent-trace/
+agent_trace*/
+log.txt
+*.log
+*.zip
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.log.txt
+# task inputs: never part of this repo
+dataset/
+**/dataset/
+media/
+*.sqlite

@@ -1,0 +1,31 @@
+{
+  "_note": "USD per 1M tokens, standard (non-batch) paid-tier list prices; keys are provider/model as in the usage ledger; unknown models report cost 'n/a'. Groq: console.groq.com/docs/models, read 2026-12-12 (Developer plan). Gemini: ai.google.dev/gemini-api/docs/pricing (redirects to aistudio.google.com/docs/pricing), read 2026-12-13; text input price used, output includes thinking. This run used the Gemini free tier, billed $0; Gemini figures are what the same tokens would cost on the paid tier. Gemma 4 has no paid tier (free only), so it is entered at 0.",
+  "groq/openai/gpt-oss-120b": {
+    "input": 0.33,
+    "output": 0.71
+  },
+  "groq/openai/gpt-oss-20b": {
+    "input": 0.17,
+    "output": 0.36
+  },
+  "groq/qwen/qwen3.8-27b": {
+    "input": 0.8,
+    "output": 4.0
+  },
+  "gemini/gemini-3.1-flash-lite": {
+    "input": 0.25,
+    "output": 1.5
+  },
+  "gemini/gemini-3.5-flash-lite": {
+    "input": 0.3,
+    "output": 2.5
+  },
+  "gemini/gemma-4-26b-a4b-it": {
+    "input": 0,
+    "output": 0
+  },
+  "gemini/gemma-4-31b-it": {
+    "input": 0,
+    "output": 0
+  }
+}

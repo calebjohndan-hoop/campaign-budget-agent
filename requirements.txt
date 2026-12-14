@@ -1,0 +1,10 @@
+# Python 3.13. Versions used for the reference run.
+httpx==0.28.1
+pydantic==2.13.4
+python-dotenv==1.2.4
+pillow==13.0.0
+imageio-ffmpeg==0.8.2
+# time zones for zoneinfo (Windows has no system database)
+tzdata==2026.3
+# only for the optional preflight.py check
+groq==1.6.0

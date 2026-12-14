@@ -1,0 +1,187 @@
+{
+ "models": {
+  "gemini:gemma-4-31b-it": {
+   "provider": "gemini",
+   "model": "gemma-4-31b-it",
+   "text": true,
+   "image": false,
+   "quota": {},
+   "notes": [
+    "image: HTTP 503 UNAVAILABLE: This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+   ],
+   "text_latency_s": 22.9,
+   "text_reply": "{\"ok\": true, \"word\": \"feline\"}",
+   "text_json_parsed": true,
+   "system": true,
+   "json_mode": true,
+   "thinking": false,
+   "probed_at": "2026-12-12T16:16:47Z"
+  },
+  "gemini:gemma-4-26b-a4b-it": {
+   "provider": "gemini",
+   "model": "gemma-4-26b-a4b-it",
+   "text": true,
+   "image": true,
+   "quota": {},
+   "notes": [],
+   "text_latency_s": 6.3,
+   "text_reply": "{\"ok\": true, \"word\": \"feline\"}",
+   "text_json_parsed": true,
+   "image_latency_s": 7.7,
+   "image_reply": "{\"ok\": true, \"subject\": \"Amul ice cream parlour advertisement\"}",
+   "image_json_parsed": true,
+   "system": true,
+   "json_mode": true,
+   "thinking": false,
+   "probed_at": "2026-12-12T16:17:01Z"
+  },
+  "gemini:gemini-3.5-flash-lite": {
+   "provider": "gemini",
+   "model": "gemini-3.5-flash-lite",
+   "text": true,
+   "image": true,
+   "quota": {},
+   "notes": [],
+   "text_latency_s": 0.4,
+   "text_reply": "{\n  \"ok\": true,\n  \"word\": \"feline\"\n}",
+   "text_json_parsed": true,
+   "image_latency_s": 0.9,
+   "image_reply": "{\"ok\": true, \"subject\": \"Amul ice cream parlor store advertisement\"}",
+   "image_json_parsed": true,
+   "system": true,
+   "json_mode": true,
+   "thinking": false,
+   "probed_at": "2026-12-12T16:17:03Z"
+  },
+  "gemini:gemini-3.1-flash-lite": {
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "text": true,
+   "image": true,
+   "quota": {},
+   "notes": [],
+   "text_latency_s": 1.3,
+   "text_reply": "{\n  \"ok\": true,\n  \"word\": \"feline\"\n}",
+   "text_json_parsed": true,
+   "image_latency_s": 1.7,
+   "image_reply": "{\"ok\": true, \"subject\": \"Amul ice cream parlor advertisement\"}",
+   "image_json_parsed": true,
+   "system": true,
+   "json_mode": true,
+   "thinking": true,
+   "probed_at": "2026-12-12T16:14:36Z"
+  },
+  "groq:openai/gpt-oss-120b": {
+   "provider": "groq",
+   "model": "openai/gpt-oss-120b",
+   "text": true,
+   "image": false,
+   "quota": {
+    "x-ratelimit-limit-requests": "1000",
+    "x-ratelimit-limit-tokens": "8000"
+   },
+   "notes": [
+    "image: HTTP 400 invalid_request_error: messages[1].content must be a string"
+   ],
+   "text_latency_s": 1.1,
+   "text_reply": "{\"ok\":true,\"word\":\"feline\"}",
+   "text_json_parsed": true,
+   "system": true,
+   "json_mode": true,
+   "thinking": false,
+   "probed_at": "2026-12-12T16:14:37Z"
+  },
+  "groq:openai/gpt-oss-20b": {
+   "provider": "groq",
+   "model": "openai/gpt-oss-20b",
+   "text": true,
+   "image": false,
+   "quota": {
+    "x-ratelimit-limit-requests": "1000",
+    "x-ratelimit-limit-tokens": "8000"
+   },
+   "notes": [
+    "image: HTTP 400 invalid_request_error: messages[1].content must be a string"
+   ],
+   "text_latency_s": 0.6,
+   "text_reply": "{\"ok\":true,\"word\":\"kitty\"}",
+   "text_json_parsed": true,
+   "system": true,
+   "json_mode": true,
+   "thinking": false,
+   "probed_at": "2026-12-12T16:14:37Z"
+  },
+  "groq:qwen/qwen3.8-27b": {
+   "provider": "groq",
+   "model": "qwen/qwen3.8-27b",
+   "text": true,
+   "image": true,
+   "quota": {
+    "x-ratelimit-limit-requests": "1000",
+    "x-ratelimit-limit-tokens": "8000"
+   },
+   "notes": [],
+   "text_latency_s": 0.1,
+   "text_reply": "{\"ok\": true, \"word\": \"feline\"}",
+   "text_json_parsed": true,
+   "image_latency_s": 0.5,
+   "image_reply": "{\"ok\": true, \"subject\": \"Amul ice cream parlor advertisement\"}",
+   "image_json_parsed": true,
+   "system": true,
+   "json_mode": true,
+   "thinking": false,
+   "probed_at": "2026-12-12T16:14:38Z"
+  },
+  "groq:allam-2-7b": {
+   "provider": "groq",
+   "model": "allam-2-7b",
+   "text": true,
+   "image": false,
+   "quota": {
+    "x-ratelimit-limit-requests": "7000",
+    "x-ratelimit-limit-tokens": "6000"
+   },
+   "notes": [
+    "image: HTTP 400 invalid_request_error: messages[1].content must be a string"
+   ],
+   "text_latency_s": 0.1,
+   "text_reply": "{\"ok\": true, \"word\": \"Felis\"}",
+   "text_json_parsed": true,
+   "system": true,
+   "json_mode": true,
+   "thinking": false,
+   "probed_at": "2026-12-12T16:14:38Z"
+  },
+  "gemini:gemini-3.8-flash": {
+   "provider": "gemini",
+   "model": "gemini-3.8-flash",
+   "text": true,
+   "image": true,
+   "json_mode": true,
+   "system": true,
+   "thinking": true,
+   "quota": {
+    "429": {
+     "quota_id": "GenerateRequestsPerDayPerProjectPerModel-FreeTier",
+     "value": "20",
+     "daily": true
+    }
+   },
+   "notes": [
+    "from preflight_gemini.py and the sample-v3 run on 2026-12-12"
+   ],
+   "probed_at": "2026-12-12T13:20:00Z"
+  }
+ },
+ "order": [
+  "gemini-3.8-flash",
+  "gemini-3.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemma-4-31b-it",
+  "gemma-4-26b-a4b-it",
+  "openai/gpt-oss-120b",
+  "openai/gpt-oss-20b",
+  "qwen/qwen3.8-27b"
+ ],
+ "_note": "Written by code/tests/probe_models.py; 'order' is the preference order inside each provider. Add a model id to 'exclude' to keep it out of the pool."
+}
