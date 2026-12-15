@@ -30,6 +30,20 @@ So with the model switched off, the system still produces a complete, valid answ
 
 ## Architecture
 
+```mermaid
+flowchart LR
+    A[Load and gather<br/>code] --> B[Code-only plan<br/>allocator]
+    B --> C{Route}
+    C -->|deterministic| G[Write and validate]
+    C -->|rationale| F[Rationale<br/>model, checked by code]
+    C -->|investigate| D[Investigate<br/>model reads and quotes]
+    D --> E[Verify quotes and rebuild<br/>code]
+    E --> F
+    F --> G
+```
+
+Every dollar amount comes from the allocator; the model's work enters only as verified quotes and checked text.
+
 One request flows through these functions:
 
 1. **Load and gather (code).**
