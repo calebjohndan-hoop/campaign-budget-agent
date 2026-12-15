@@ -1,5 +1,7 @@
 # Campaign budget agent
 
+[![checks](https://github.com/calebjohndan-hoop/campaign-budget-agent/actions/workflows/checks.yml/badge.svg)](https://github.com/calebjohndan-hoop/campaign-budget-agent/actions/workflows/checks.yml)
+
 An agent that answers marketing budget requests such as "we have $120 for tomorrow's rollout: which ads should we fund, in which markets, and for how much?"
 
 For each request it reads:
@@ -12,6 +14,17 @@ It returns one record per request: the allocation, the metrics behind it, creati
 It was run on a set of 500 such requests, with 37 worked examples to check against; the data itself is not distributed here.
 
 It is for readers who want to see one way to put a language model inside a money decision without letting the model choose the money.
+
+## Quickstart
+
+The data is not distributed, but the core logic can be checked without it. With Python 3.13:
+
+```bash
+pip install -r requirements.txt
+python tests/run_checks.py    # 10 self-checks on made-up inputs: no dataset, no keys, no network
+```
+
+They cover the allocator's fixed-option and one-block rules, quote and unit-value verification, the rationale checks and the provider failover. [tests/README.md](tests/README.md) lists each check and which ones need the data. To run the agent itself, see [Run](#run).
 
 ## The principle
 
