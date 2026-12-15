@@ -25,6 +25,8 @@ Run them all with:
 python tests/run_checks.py
 ```
 
+CI runs the same command on every push (`.github/workflows/checks.yml`).
+
 ## With data
 
 These read the dataset or a finished run from `$ORCH_WORK_DIR` (see the main README):
