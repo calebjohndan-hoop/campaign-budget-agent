@@ -98,6 +98,10 @@ def _check_items(col, items, err):
 
 
 def validate(output_path, requests_path, ignore_eol=False):
+    """List of contract errors in an output CSV against its requests file; empty means valid.
+
+    Checks encoding, LF line endings (unless ignore_eol), header, case ids and order, each JSON column's shape,
+    and that allocations stay within the budget, eligible scopes, scope caps and ad limits."""
     errors = []
     raw = Path(output_path).read_bytes()
     try:

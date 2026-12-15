@@ -24,6 +24,10 @@ _TERMS = re.compile(r"no partial|partial placement|indivisible|per arm|each arm|
 
 
 def route(b):
+    """(tier, reasons) for one gathered request `b` (tools.bundle.gather).
+
+    tier is "deterministic", "rationale" or "investigate"; reasons are short strings saying why.
+    Reads only the request text and code-side facts, never a model."""
     req = b["request"]
     q = req["question"]
     reasons = []

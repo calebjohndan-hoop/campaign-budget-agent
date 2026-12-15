@@ -138,6 +138,10 @@ def _rationale(b, res):
 
 
 def deterministic_plan(b, directives=None):
+    """A complete output row for one gathered request `b`, built by code alone.
+
+    directives (from agent.directives_from) are passed to allocator.allocate unchanged. The private "_alloc" key
+    holds the allocator result for later steps; the writer drops it."""
     req = b["request"]
     res = allocate(req, b["entries"], b["scopes"], b["limits"], directives)
     if res.get("fixed"):  # fixed booking options: the code-built option rationale replaces the per-dollar template
