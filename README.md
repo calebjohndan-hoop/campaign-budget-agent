@@ -187,6 +187,23 @@ Self-checks live in `tests/check_*.py`. Two of them back claims in this README:
 - `check_model_off.py` drops every model item for all 500 requests and checks that the allocation equals `plan.deterministic_plan`, except where the unit-value backstop fires.
 - `check_a1_note.py` lists the 8 A1-decisive cases and checks that each carries its note.
 
+## How this compares
+
+Open-source budget tools are mostly marketing-mix models (MMMs): [Meta Robyn](https://github.com/facebookexperimental/Robyn), [Google Meridian](https://github.com/google/meridian) and [PyMC-Marketing](https://github.com/pymc-labs/pymc-marketing). They answer a different question at a different level.
+
+| | MMMs (Robyn, Meridian, PyMC-Marketing) | This agent |
+|---|---|---|
+| Question | How should next quarter's budget be split across channels? | Which ads, in which markets, for how many dollars, for this one request? |
+| Input | Months of aggregate spend and sales per channel | Row-level deliveries, outcomes, limits, A/B tests and creatives, cut off at the request's `as_of` date |
+| Method | Fitted response curves with saturation and carry-over, then an optimizer | Rules: fundability checks, hard caps, a secondary-limit check, a greedy fill by the request's own metric |
+| Uncertainty | Credible intervals (Meridian, PyMC) or a set of candidate models (Robyn) | Point rates; the evaluator reports the margin (see [Known limits](#known-limits-and-honest-caveats)) |
+| Language model | None | Reads and quotes text and images; never sets an amount |
+| Audit trail | Model diagnostics | Every number cited to a record id, every quote checked word for word |
+
+The commercial "agentic" ad tools converge on the same guardrail this repo uses: an LLM for analysis, a deterministic layer that owns spend, and numbers reconciled against source data before anything executes. What this repo adds is an evaluator that rechecks every row from the raw tables.
+
+What an MMM does that this agent does not: model diminishing returns. Here an extra dollar is assumed to buy outcomes at the pair's historical rate, up to the caps. For small single-request budgets that is a reasonable approximation; at scale it would not be.
+
 ## Known limits and honest caveats
 
 - **These are my interpretations of the spec.** A1, A3, A4, A7 and A8 are interpretations that the 37 worked samples cannot test. **The samples contain no one-block case** and no fixed-options case. The table above gives each rule's cases and risk.
@@ -225,6 +242,7 @@ Self-checks live in `tests/check_*.py`. Two of them back claims in this README:
   - **case_442:** the bundle, $42 + $58. It projects 17 orders and leaves $20 unallocated. The Seattle option alone has a 15% uninstall rate, which breaks this request's 12% cap in each funded market.
 
 - **Model wording.** The checks cover numbers, labels and test claims, not every phrase.
+- **Thin margins on the secondary limit.** The limit check uses point rates, as the worked samples do. Of the 585 funded pairs, 353 pass on the point rate but have a 95% interval that crosses the limit (for example 4 uninstalls in 40 installs is 10%, but could plausibly be 23%). The evaluator reports this count in its *Limit margin* section; it does not change any plan.
 
 ## What I would do next
 
