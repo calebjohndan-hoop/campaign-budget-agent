@@ -384,7 +384,7 @@ tests/check_*.py          self-checks
   - `meets_limit` match.
   - Comparison presence and status.
   - Evidence-ref recall against the sample's `source_id` set.
-- **Per scored case** (500 verdicts, written to `evaluation/evaluation.md` when run locally; the committed copy keeps only the summary), each with `PASS` / `WARN` / `FAIL`, a reason, and trace step ids:
+- **Per scored case** (500 verdicts, written to `evaluation/evaluation.md`; the committed copy is `--summary`, aggregates only), each with `PASS` / `WARN` / `FAIL`, a reason, and trace step ids:
   - *Evidence:* right brief, scopes belong to the case, no post-`as_of` record used, every required table queried.
   - *Reasoning:* V4, V7, V8, V10, directive checks passed, test feasibility arithmetic (V9).
   - *Decision:* V1–V3, V5, holds honored, abstain correct.

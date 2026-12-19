@@ -1,6 +1,6 @@
 # Evaluation: run `final`
 
-Requests: `marketing_requests.csv` (500 cases). Generated 2026-12-14 11:39 UTC by `evaluation/main.py`, which recomputes every check from the raw tables with its own queries.
+Requests: `marketing_requests.csv` (500 cases). Generated 2026-12-19 13:57 UTC by `evaluation/main.py`, which recomputes every check from the raw tables with its own queries.
 
 Verdict: **FAIL** if a hard check fails, **WARN** if only soft checks flag, **PASS** otherwise.
 
@@ -30,9 +30,22 @@ Verdict: **FAIL** if a hard check fails, **WARN** if only soft checks flag, **PA
 | D7 | one-block question: one booking at its signed block price; fixed options booked whole; booking wording no parser claimed (soft) | 0 | 2 |
 | D8 | net_value, one-block and fixed-option dollars recomputed from raw data (own SQL, own greedy) | 0 | 0 |
 
+## Limit margin (information only)
+
+The plan compares point rates with the secondary limit, as the worked samples do. This section shows how many funded pairs would still pass if the rate's 95% Wilson interval had to clear the limit.
+
+- Funded pairs that pass D5: 585
+- Of those, the 95% interval crosses the limit: 353
+
+## WARN reasons
+
+| Reason | Cases |
+|---|---|
+| D7: booking wording no parser claimed: ['at most one'] | 2 |
+
 ## Model involvement
 
-Which model touched each case is recorded per case in the run log and shown in the Models column below. A case no model touched carries the code-only plan; its verdict is for that plan.
+Which model touched each case is recorded per case in the run log. A case no model touched carries the code-only plan; its verdict is for that plan.
 
 | Model status | Cases |
 |---|---|
@@ -41,19 +54,13 @@ Which model touched each case is recorded per case in the run log and shown in t
 
 ## Provisional-rule cases
 
-Cases that depend on a rule the worked samples do not settle (DESIGN.md §17), by rule:
+These cases depend on a rule the worked samples do not settle (DESIGN.md §17). They are listed so the choice can be discussed openly.
 
-| Rule | Meaning | Cases |
-|---|---|---|
-| A1 | latest_limit_row_replaces_earlier | 142 |
-| A3 | any_pending_delivery_makes_pair_pending | 0 |
-| A4 | incentive_cost_is_per_outcome | 10 |
-| A7 | one_block_measure_from_request_text_else_per_dollar | 20 |
-| A8 | fixed_options_best_valid_combination | 2 |
-| A1_decisive | the latest limit row is not the lowest visible row | 8 |
+- **A1** (latest_limit_row_replaces_earlier): 142 cases
+- **A3** (any_pending_delivery_makes_pair_pending): 0 cases
+- **A4** (incentive_cost_is_per_outcome): 10 cases
+- **A7** (one_block_measure_from_request_text_else_per_dollar): 20 cases
+- **A8** (fixed_options_best_valid_combination): 2 cases
+- **A1_decisive** (the latest limit row is not the lowest visible row): 8 cases
 
-## WARNs
-
-Both WARNs come from the soft D7 wording gate: each request contains "at most one" in a sentence that limits errors per open item, not bookings, so no booking parser claims it. Both plans were reviewed and are handled correctly by the worst-case rate check.
-
-The per-case verdict table is kept out of this repository; `python evaluation/main.py` regenerates it locally.
+Per-case verdicts are omitted here (`--summary`); run without it for the full table.

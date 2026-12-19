@@ -32,6 +32,7 @@ import argparse
 import csv
 import datetime as dt
 import json
+import math
 import re
 import sys
 from collections import Counter, defaultdict
@@ -55,6 +56,7 @@ class Case:
     def __init__(self, req, row, trace, sample):
         self.req, self.row, self.trace, self.sample = req, row, trace or {}, sample
         self.fail, self.warn, self.notes, self.tags = [], [], [], set()
+        self.funded_pairs, self.thin = 0, []
 
     def hard(self, code, msg):
         self.fail.append(f"{code}: {msg}")
@@ -133,6 +135,23 @@ def recompute_pool(delivery_ids, req):
         s_pool = "unavailable"
     return {"spend": spend, "outcomes": outcomes, "o_status": combine(o_st), "num": num, "den": den,
             "s_status": s_pool, "rate": 100 * num / den if den else None}
+
+
+def wilson(num, den, z=1.96):
+    """95% Wilson score interval for num/den, in percent. Small samples get wide intervals."""
+    p, n = num / den, den
+    mid, half = (p + z * z / (2 * n)) / (1 + z * z / n), z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    return 100 * max(0.0, mid - half), 100 * min(1.0, mid + half)
+
+
+def thin_margin(p, req):
+    """(lo, hi) when the pair meets the limit on its point rate but its 95% interval crosses the limit, else None."""
+    if not p.get("den"):
+        return None
+    lo, hi = wilson(p["num"], p["den"])
+    lim = req["secondary_limit_pct"]
+    crosses = hi > lim if req["secondary_operator"] == "<=" else lo < lim
+    return (lo, hi) if crosses else None
 
 
 def meets(rate, req):
@@ -507,6 +526,12 @@ def check_decision(c, pools, uv):
                          + (f" at {p['rate']:.2f}%" if p["rate"] is not None else ""))
         elif p["o_status"] != "confirmed":
             c.hard("D5", f"funded {ad}|{sc} primary is {p['o_status']}")
+        else:
+            c.funded_pairs += 1
+            if (ci := thin_margin(p, req)):  # information only: the plan uses point rates by design
+                c.thin.append(f"{ad}|{sc}")
+                c.notes.append(f"{ad}|{sc} meets the {req['secondary_limit_pct']:g}% limit on its point rate "
+                               f"{p['rate']:.2f}% ({p['num']}/{p['den']}); 95% interval {ci[0]:.1f}-{ci[1]:.1f}%")
     for sc, usd in by_scope.items():
         cap = scope_row(sc)["max_spend_usd"]
         if cap is not None and usd > cap + EPS:
@@ -764,6 +789,7 @@ def main(argv=None):
     ap.add_argument("--requests", default="scored")
     ap.add_argument("--csv", default=None, help="output CSV to evaluate (default: the run's CSV)")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--summary", action="store_true", help="aggregates only: no case ids, no per-case table")
     a = ap.parse_args(argv)
     req_path = {"scored": SCORED_REQUESTS, "sample": SAMPLE_REQUESTS}.get(a.requests, Path(a.requests))
     run_dir = RUNS_DIR / a.run
@@ -841,10 +867,25 @@ def write_report(path, a, req_path, results):
                   "wording no parser claimed (soft)",
             "D8": "net_value, one-block and fixed-option dollars recomputed from raw data (own SQL, own greedy)"}
     L += [f"| {k} | {d} | {checks_f[k]} | {checks_w[k]} |" for k, d in desc.items()]
+    funded = sum(c.funded_pairs for _, c in results if c is not None)
+    thin = [(req["case_id"], x) for req, c in results if c is not None for x in c.thin]
+    L += ["", "## Limit margin (information only)", "",
+          "The plan compares point rates with the secondary limit, as the worked samples do. This section shows how "
+          "many funded pairs would still pass if the rate's 95% Wilson interval had to clear the limit.", "",
+          f"- Funded pairs that pass D5: {funded}",
+          f"- Of those, the 95% interval crosses the limit: {len(thin)}"]
+    if thin and not a.summary:
+        L.append("- " + ", ".join(f"{cid} {x}" for cid, x in thin))
+    if a.summary:
+        warns = Counter(w.split(": ", 1)[0] + ": " + re.sub(r"\bcase_\d+\b", "<case>", w.split(": ", 1)[1])
+                        for _, c in results if c is not None for w in c.warn)
+        if warns:
+            L += ["", "## WARN reasons", "", "| Reason | Cases |", "|---|---|"] + \
+                 [f"| {k.replace('|', '/')} | {n} |" for k, n in warns.most_common()]
     ms = Counter(c.model_status for _, c in results if c is not None and c.model_status)
     if ms:
         L += ["", "## Model involvement", "",
-              "Which model touched each case is recorded per case in the run log and shown in the Models column below. "
+              "Which model touched each case is recorded per case in the run log" + ("." if a.summary else " and shown in the Models column below.") + " "
               "A case no model touched carries the code-only plan; its verdict is for that plan.", "",
               "| Model status | Cases |", "|---|---|"] + [f"| {k} | {v} |" for k, v in ms.most_common()]
     L += ["", "## Provisional-rule cases", "",
@@ -852,7 +893,12 @@ def write_report(path, a, req_path, results):
           "can be discussed openly.", ""]
     for t, rule in list(PROVISIONAL_RULES.items()) + [("A1_decisive", "the latest limit row is not the lowest visible row")]:
         cs = sorted(tag_cases.get(t, []))
-        L.append(f"- **{t}** ({rule}): {len(cs)} cases" + (f": {', '.join(cs)}" if cs else ""))
+        L.append(f"- **{t}** ({rule}): {len(cs)} cases" + (f": {', '.join(cs)}" if cs and not a.summary else ""))
+    if a.summary:
+        L += ["", "Per-case verdicts are omitted here (`--summary`); run without it for the full table."]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
+        return
     L += ["", "## Verdicts", "", "| case_id | Verdict | Route | Models | Tags | Findings |", "|---|---|---|---|---|---|"]
     for req, c in results:
         if c is None:

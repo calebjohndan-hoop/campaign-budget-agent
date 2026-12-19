@@ -136,7 +136,7 @@ LLM_CACHE_ONLY=1 python main.py --run-name replay                 # replay from 
 python main.py --run-name live                                    # live model calls (keys in .env)
 python main.py --requests sample --run-name sample --out $ORCH_WORK_DIR/sample_output.csv
 python validate_output.py                                         # checks $ORCH_WORK_DIR/output.csv
-python evaluation/main.py --run replay                            # writes evaluation/evaluation.md
+python evaluation/main.py --run replay [--summary]                # writes evaluation/evaluation.md
 python tests/compare_sample.py $ORCH_WORK_DIR/sample_output.csv   # compares with the worked samples
 ```
 

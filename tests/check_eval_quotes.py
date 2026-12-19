@@ -30,4 +30,14 @@ for bad, why in [({**good[0], "quote": "$31 per unit for ad_42"}, "not found"), 
     c = case([bad])
     uv, _ = ev.unit_value_for(c)
     assert uv(bad["applies_to"], "s") is None and c.fail and why in c.fail[0], (why, c.fail)
+# limit margin: Wilson 95% interval (known values), and when it crosses the limit
+lo, hi = ev.wilson(0, 10)
+assert lo == 0.0 and abs(hi - 27.75) < 0.01, (lo, hi)
+lo, hi = ev.wilson(5, 10)
+assert abs(lo - 23.66) < 0.01 and abs(hi - 76.34) < 0.01, (lo, hi)
+le = {"secondary_operator": "<=", "secondary_limit_pct": 10.0}
+assert ev.thin_margin({"num": 4, "den": 40}, le) is not None       # 10% on 40 installs: interval reaches ~23%
+assert ev.thin_margin({"num": 0, "den": 200}, le) is None          # 0 of 200: upper bound ~1.9%
+assert ev.thin_margin({"num": 0, "den": 0}, le) is None            # no denominator: nothing to say
+assert ev.thin_margin({"num": 90, "den": 100}, {"secondary_operator": ">=", "secondary_limit_pct": 80.0}) is None
 print("evaluator quote checks: PASS")
