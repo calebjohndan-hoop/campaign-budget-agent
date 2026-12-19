@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.stdout.reconfigure(encoding="utf-8")
-from config import CODE_DIR, RUNS_DIR, TRACE_DIR  # noqa: E402
+from config import RUNS_DIR, TRACE_DIR  # noqa: E402
 
 
 def main(run):
@@ -30,7 +30,6 @@ def main(run):
           f"{sum(u['completion_tokens'] for u in fresh)} out; cache-served: {len(usage) - len(fresh)} calls")
 
     drops, why, fb, scrub, tools, forced = [], Counter(), [], 0, Counter(), 0
-    rats = {}
     for f in sorted((TRACE_DIR / run).glob("case_*.json")):
         t = json.loads(f.read_text(encoding="utf-8"))
         a = t.get("agent", {})

@@ -143,7 +143,7 @@ def validate(output_path, requests_path, ignore_eol=False):
         if len(rec) != len(OUTPUT_HEADER):
             err(f"has {len(rec)} fields, expected {len(OUTPUT_HEADER)}")
             continue
-        row = dict(zip(OUTPUT_HEADER, rec))
+        row = dict(zip(OUTPUT_HEADER, rec, strict=True))
         cells = {}
         for col in JSON_COLS:
             text = row[col]

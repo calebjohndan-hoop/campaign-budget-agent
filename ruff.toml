@@ -1,0 +1,6 @@
+# Errors and likely bugs only: pyflakes, syntax errors, bugbear, pylint errors.
+target-version = "py313"
+line-length = 130
+
+[lint]
+select = ["F", "E9", "B", "PLE"]

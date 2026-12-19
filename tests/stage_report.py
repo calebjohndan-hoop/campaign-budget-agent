@@ -7,7 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.stdout.reconfigure(encoding="utf-8")
-from config import CODE_DIR, RUNS_DIR, SAMPLE_OUTPUT, TRACE_DIR  # noqa: E402
+from config import RUNS_DIR, SAMPLE_OUTPUT  # noqa: E402
 
 csv.field_size_limit(10**9)
 

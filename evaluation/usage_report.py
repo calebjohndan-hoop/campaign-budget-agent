@@ -17,7 +17,7 @@ from pathlib import Path
 
 CODE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(CODE))
-from config import CODE_DIR, RUNS_DIR, SCORED_REQUESTS  # noqa: E402
+from config import RUNS_DIR, SCORED_REQUESTS  # noqa: E402
 
 
 def money(x):
@@ -106,7 +106,7 @@ def main(argv=None):
         L.append(f"| {day} | {int(d['fresh_calls'])} | {int(d['fresh_tok']):,} | {money(d['fresh_cost'])} | "
                  f"{int(d['cache_calls'])} | {int(d['cache_tok']):,} |")
     L += ["", "## Tokens by stage (fresh + cache-served)", "", "| Model | Stage | Tokens |", "|---|---|---|"]
-    for (prov, model), g in sorted(agg.items()):
+    for (_prov, model), g in sorted(agg.items()):
         for k, v in sorted(g.items()):
             if k.startswith("stage:"):
                 L.append(f"| {model} | {k[6:]} | {v:,} |")

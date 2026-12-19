@@ -40,7 +40,7 @@ from pathlib import Path
 CODE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(CODE))
 sys.stdout.reconfigure(encoding="utf-8")
-from config import CACHE_DIR, CODE_DIR, RUNS_DIR, OUTPUT_CSV, PROVISIONAL_RULES, SAMPLE_OUTPUT, SAMPLE_REQUESTS, SCORED_REQUESTS, TRACE_DIR  # noqa: E402
+from config import CACHE_DIR, RUNS_DIR, PROVISIONAL_RULES, SAMPLE_OUTPUT, SAMPLE_REQUESTS, SCORED_REQUESTS, TRACE_DIR  # noqa: E402
 import gate  # noqa: E402
 from narrative import bad_numbers, collect  # noqa: E402
 from quotes import norm  # noqa: E402
@@ -778,7 +778,7 @@ def main(argv=None):
             out_rows = {r["case_id"]: r for r in csv.DictReader(f)}
     else:
         from config import OUTPUT_HEADER
-        out_rows = {cid: dict(zip(OUTPUT_HEADER, r["row"])) for cid, r in log.items()}
+        out_rows = {cid: dict(zip(OUTPUT_HEADER, r["row"], strict=True)) for cid, r in log.items()}
     sample = {}
     if SAMPLE_OUTPUT.exists():
         with open(SAMPLE_OUTPUT, encoding="utf-8", newline="") as f:

@@ -145,7 +145,7 @@ def main(only):
     qbase = next(e for e in llm.config()["text"] if e.provider == "groq")
     img = data_url(frame("media/sample_media_01.png", 0, max_side=256))
     pool = json.loads(POOL_FILE.read_text(encoding="utf-8")) if POOL_FILE.exists() else {"models": {}}
-    for prov, base, names in (("gemini", gbase, GEMINI), ("groq", qbase, GROQ)):
+    for _prov, base, names in (("gemini", gbase, GEMINI), ("groq", qbase, GROQ)):
         for name in names:
             if only and name not in only:
                 continue

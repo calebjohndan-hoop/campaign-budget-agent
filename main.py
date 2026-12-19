@@ -20,7 +20,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.stdout.reconfigure(encoding="utf-8")
 
-from config import CODE_DIR, RUNS_DIR, OUTPUT_CSV, OUTPUT_HEADER, PROVISIONAL_RULES, SAMPLE_REQUESTS, SCORED_REQUESTS, TRACE_DIR  # noqa: E402
+from config import RUNS_DIR, OUTPUT_CSV, OUTPUT_HEADER, PROVISIONAL_RULES, SAMPLE_REQUESTS, SCORED_REQUESTS, TRACE_DIR  # noqa: E402
 from plan import a1_note, deterministic_plan  # noqa: E402
 from tools.bundle import gather  # noqa: E402
 from tools.requests import load_requests  # noqa: E402

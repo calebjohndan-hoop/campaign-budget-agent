@@ -305,7 +305,7 @@ def describe_ad(ad, case_id):
             parsed = json.loads(msg["content"]).get("frames", [])
         except (json.JSONDecodeError, AttributeError):
             parsed = []
-        for i, (p, t, lab) in enumerate(ok):
+        for i, (p, _t, lab) in enumerate(ok):
             f = next((x for x in parsed if isinstance(x, dict) and x.get("frame") == i + 1), None)
             if f is None:
                 out["not_inspected"].append(f"{p} at {lab}: no description returned")
@@ -407,7 +407,7 @@ def investigate(b, base, case_id, trace, model):
         return None, ev
     try:
         sub = Submission.model_validate(sub_raw)
-    except ValidationError as e:
+    except ValidationError:
         # keep the valid parts: validate list by list, drop malformed items, and log them
         clean, bad = {}, []
         for k, v in sub_raw.items():
@@ -522,15 +522,15 @@ def verify_submission(sub, b, ev):
         if r.ad_variant_id is not None and r.ad_variant_id not in ad_ids:
             dropped.append({"kind": "creative", "item": r.model_dump(), "why": "ad not a client ad of this campaign"})
             continue
-        ref, source, how = None, r.ad_variant_id, None
+        ref, source = None, r.ad_variant_id
         ad = b["ads"].get(r.ad_variant_id or "")
         s_ = seg.get(r.segment_id or "")
         if s_ is not None:
-            ref, source, how = f"{label(s_['segment_start_ms'])}–{label(s_['segment_end_ms'])}", s_["segment_report_id"], "segment"
+            ref, source = f"{label(s_['segment_start_ms'])}–{label(s_['segment_end_ms'])}", s_["segment_report_id"]
         elif ad and r.copy_quote and verify(r.copy_quote, f"{ad['ad_copy'] or ''}\n{ad['cta'] or ''}"):
-            ref, how = r.copy_quote.strip(), "copy_line"
+            ref = r.copy_quote.strip()
         elif r.image_detail and (seen_on := _seen(r.image_detail, ev.observations, r.ad_variant_id)):
-            ref, source, how = r.image_detail.strip(), seen_on, "image_detail"  # source: the ad the cache shows it on
+            ref, source = r.image_detail.strip(), seen_on  # source: the ad the cache shows it on
         elif r.reference_kind != "none" or r.segment_id or r.copy_quote or r.image_detail:
             why = (f"visual detail is not in the cached description of {r.ad_variant_id}"
                    if r.image_detail and r.ad_variant_id and _seen(r.image_detail, ev.observations) else
